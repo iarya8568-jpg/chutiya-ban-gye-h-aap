@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For Friend 😂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e0f7fa;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Envelope */
+        #envelope {
+            width: 160px;
+            height: 110px;
+            background: #00acc1;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            cursor: pointer;
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #envelope::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            left: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 80px solid #00acc1;
+        }
+
+        .container {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            z-index: 150;
+        }
+
+        h1 {
+            color: #007c91;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #main-text {
+            font-size: 18px;
+            color: #333;
+            margin: 20px 0;
+            min-height: 50px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 120px;
+        }
+
+        .btn {
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            padding: 15px 30px;
+        }
+
+        .yes-btn {
+            background: #4caf50;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .no-btn {
+            background: #f44336;
+            color: white;
+            font-size: 16px;
+            position: relative;
+            z-index: 50;
+        }
+
+        #result-img {
+            font-size: 80px;
+            display: none;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="envelope" onclick="openSurprise()">
+        <p style="color:white; font-weight: bold;">Click Me Bro! ✉️</p>
+    </div>
+
+    <div class="container" id="main-content">
+        <h1 id="heading">Ek Sachai Jaan-ni Hai? 🤔</h1>
+        <div id="main-text">Kya tum maante ho ki tum mere sabse bade chele ho?</div>
+
+        <div id="result-img">👑</div>
+
+        <div class="btn-group" id="actions">
+            <button class="btn yes-btn" id="yes-btn" onclick="showTruth()">HAAN! ✅</button>
+            <button class="btn no-btn" id="no-btn" onmouseover="moveNo()" onclick="moveNo()">NAHI ❌</button>
+        </div>
+    </div>
+
+    <script>
+        function openSurprise() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }
+
+        let yesScale = 1;
+
+        function moveNo() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+
+            // Move No Button to random position
+            const maxX = window.innerWidth - 100;
+            const maxY = window.innerHeight - 100;
+            noBtn.style.position = "fixed";
+            noBtn.style.left = Math.max(10, Math.random() * maxX) + "px";
+            noBtn.style.top = Math.max(10, Math.random() * maxY) + "px";
+
+            // Make Yes Button bigger
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function showTruth() {
+            document.getElementById('actions').style.display = 'none';
+            document.getElementById('result-img').style.display = 'block';
+            document.getElementById('heading').innerHTML = "CHALO MAAN LIYA! 😂";
+            document.getElementById('main-text').innerHTML = "<b style='font-size: 22px; color: #d32f2f;'>Mubarak ho! Aapka pitashree ka naam Abhishek hai.</b>";
+            document.body.style.background = "#fff9c4"; // Yellowish background for fun
+        }
+    </script>
+</body>
+
+</html>
